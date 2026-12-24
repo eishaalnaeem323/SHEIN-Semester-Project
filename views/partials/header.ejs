@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> | SHEIN</title>
+  <link rel="stylesheet" href="css/tailwind.min.css">
+  <script defer src="js/catalog.js"></script>
+  <script defer src="js/common.js"></script>
+  <% if (pageScript) { %><script defer src="js/<%= pageScript %>.js"></script><% } %>
+</head>
+<body data-shopping="<%= JSON.stringify(shopping) %>" data-member="<%= member ? member.id : 'guest' %>" data-source="<%= source %>" data-products="<%= JSON.stringify(products) %>" id="top" class="flex min-h-screen flex-col bg-white text-zinc-900">
+  <!-- TOP BAR -->
+  <div class="bg-black py-1.5 text-center text-[11px] tracking-wide text-white">
+    <%= source %> · <%= products.length %> products　|　Free shipping on orders $49+ &nbsp; | &nbsp; Free returns within 30 days
+  </div>
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-50 border-b border-gray-200 bg-white">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 md:gap-4 px-4 py-3">
+      <a href="index.html" class="text-2xl font-extrabold tracking-tight">SHEIN</a>
+      <div class="hidden flex-1 md:block">
+        <div class="relative">
+          <form action="product.html"><input name="q" aria-label="Search products" id="searchInput" type="text" placeholder="Search for dresses, tops, jeans..." class="w-full rounded-full border border-gray-300 bg-gray-50 px-4 py-2 pl-10 text-sm focus:border-rose-500 focus:outline-none focus:ring-1 focus:ring-rose-500"></form>
+          <svg class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z"/>
+          </svg>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 md:gap-4 text-gray-700">
+        <a href="<%= member ? 'account.html' : 'login.html' %>" id="profile" class="flex flex-col items-center text-[10px] hover:text-rose-500 ">
+          <svg class="mb-0.5 h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.25a7.5 7.5 0 0 1 15 0"/>
+          </svg>
+          <%= member ? "My account" : "Account" %>
+        </a>
+        <a href="wishlist.html" id="saved" class="flex flex-col items-center text-[10px] hover:text-rose-500">
+          <svg class="mb-0.5 h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/>
+          </svg>
+          Wishlist
+        </a>
+        <a href="cart.html" id="bag" class="relative flex flex-col items-center text-[10px] hover:text-rose-500">
+          <svg class="mb-0.5 h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007Z"/>
+          </svg>
+          Bag
+          <span class="absolute -right-2 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-rose-500 text-[9px] text-white" id="bagCount">0</span>
+        </a>
+      </div>
+    </div>
+    <div class="px-4 pb-3 md:hidden">
+      <form action="product.html"><input name="q" aria-label="Search products" type="text" placeholder="Search..." class="w-full rounded-full border border-gray-300 bg-gray-50 px-4 py-2 text-sm focus:border-rose-500 focus:outline-none"></form>
+    </div>
+<nav class="mx-auto flex max-w-7xl gap-5 overflow-x-auto whitespace-nowrap px-4 pb-3 text-sm font-semibold">
+      <a class="hover:text-rose-600" href="product.html">Shop all</a>
+      <a class="hover:text-rose-600" href="product.html?category=dresses">Dresses</a>
+      <a class="hover:text-rose-600" href="product.html?category=tops">Tops</a>
+      <a class="hover:text-rose-600" href="product.html?category=bottoms">Bottoms</a>
+      <a class="hover:text-rose-600" href="product.html?category=outerwear">Outerwear</a>
+      <a class="hover:text-rose-600" href="product.html?new=1">New arrivals</a>
+      <a class="hover:text-rose-600" href="about.html">About</a>
+      <a class="hover:text-rose-600" href="contact.html">Contact</a>
+      <% if(member?.manager){ %><a class="text-rose-600" href="manager.html">Manage products</a><% } %>
+    </nav>
+  </header>

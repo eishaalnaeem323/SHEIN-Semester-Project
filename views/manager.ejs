@@ -1,0 +1,99 @@
+<%- include('partials/header') %>
+<% const field='mt-1 block w-full rounded border border-zinc-300 bg-white p-3 font-normal';
+   const primary='inline-block rounded bg-black px-5 py-3 text-center text-sm font-semibold text-white hover:bg-rose-600';
+   const secondary='rounded border px-3 py-2 text-sm hover:border-black';
+   const active=item||deleting;
+%>
+<main class="mx-auto w-full max-w-4xl flex-1 px-4 py-6">
+  <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-widest text-rose-600">Store management</p>
+      <h1 class="mt-1 text-2xl font-bold tracking-tight md:text-3xl"><%= deleting?'Delete product':adding?'Add product':item?'Edit product':'Products' %></h1>
+    </div>
+    <% if(member.manager){ %>
+    <form method="post" action="/manager.html" class="flex items-center gap-3">
+      <a class="text-sm underline" href="<%= active||adding?'manager.html':'product.html' %>"><%= active||adding?'Back to products':'View shop' %></a>
+      <button class="<%=secondary%>" name="action" value="lock">Lock panel</button>
+    </form>
+    <% } %>
+  </div>
+  <% if(flash){ %>
+  <p role="status" class="mb-5 rounded p-4 text-sm <%=flash.error?'bg-stone-100 text-rose-600':'bg-green-50 text-green-900'%>"><%=flash.message%></p>
+  <% } %>
+  <% if(!member.manager){ %>
+  <form method="post" action="/manager.html" class="mx-auto max-w-lg rounded-xl border p-6">
+    <h2 class="text-xl font-bold">Unlock product management</h2>
+    <p class="my-4 text-sm text-zinc-600">Enter the private code shown in the START-MANAGER window. Signing out or restarting the server locks this panel.</p>
+    <label class="block text-sm font-semibold">Manager code<input class="<%=field%>" name="code" type="password" autocomplete="off" required maxlength="12" minlength="12"></label>
+    <button class="mt-5 w-full <%=primary%>" name="action" value="unlock">Unlock panel</button>
+  </form>
+  <% } else if(active||adding){ %>
+  <form id="productForm" method="post" action="/manager.html" class="rounded-xl border p-5 text-sm md:p-8">
+    <% if(active){ %>
+      <input type="hidden" name="id" value="<%=active.id%>">
+      <input type="hidden" name="key" value="<%=active._id%>">
+      <input type="hidden" name="version" value="<%=active.__v??0%>">
+      <input type="hidden" name="previousStock" value="<%=active.stock%>">
+    <% } %>
+    <% if(deleting){ %>
+      <div class="flex items-center gap-4"><img class="w-20 rounded" src="<%=deleting.image%>" alt="">
+        <div><h2 class="text-lg font-bold"><%=deleting.name%></h2><p class="text-zinc-600">Product #<%=deleting.id%> · $<%=deleting.price.toFixed(2)%></p></div>
+      </div>
+      <p class="my-4">Deletion is permanent. Set stock to zero instead if you only want to stop sales.</p>
+      <label><input type="checkbox" name="confirm" value="yes" required class="mr-2 accent-rose-500">I want to delete this product.</label>
+    <% }else{ const p=item||{sizes:['M'],category:'tops',color:'gray',image:'images/0.webp',stock:5}; %>
+      <div class="grid gap-5 sm:grid-cols-2">
+        <div class="space-y-4">
+          <label class="block font-semibold">Product name<input class="<%=field%>" name="name" required maxlength="120" placeholder="Demo Sweater" value="<%=p.name||''%>"></label>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="font-semibold">Price ($)<input class="<%=field%>" required type="number" min="0.01" max="99999.99" step="0.01" name="price" value="<%=p.price??''%>"></label>
+            <label class="font-semibold">Original price ($)<input class="<%=field%>" type="number" min="0.01" max="99999.99" step="0.01" name="was" placeholder="Optional" value="<%=p.was>p.price?p.was:''%>"></label>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="font-semibold">Category<select class="<%=field%> capitalize" name="category"><% for(const c of options.categories){ %><option <%=p.category===c?'selected':''%>><%=c%></option><% } %></select></label>
+            <label class="font-semibold">Stock<input class="<%=field%>" required type="number" min="0" max="99999" name="stock" value="<%=p.stock%>"></label>
+          </div>
+          <fieldset><legend class="mb-3 font-semibold">Available sizes</legend>
+            <div class="flex flex-wrap gap-3"><% for(const size of options.sizes){ %>
+              <label><input class="accent-rose-500" name="sizes" type="checkbox" value="<%=size%>" <%=p.sizes.includes(size)?'checked':''%>> <%=size%></label>
+            <% } %></div>
+          </fieldset>
+          <label class="block"><input class="mr-2 accent-rose-500" type="checkbox" name="new" <%=p.new?'checked':''%>>Mark as new arrival</label>
+        </div>
+        <div>
+          <div class="rounded-lg bg-stone-100 p-4"><img id="photoPreview" class="mx-auto max-h-[46vh] rounded-lg object-contain" src="<%=p.image%>" alt="Selected product"></div>
+          <label class="mt-3 block font-semibold">Photo library<select class="<%=field%>" name="image" id="photo">
+           <% for(const photo of options.photos){ %><option value="<%=photo.image%>" data-color="<%=photo.color%>" <%=p.image===photo.image?'selected':''%>><%=photo.label%></option><% } %>
+          </select></label>
+          <label class="mt-3 block font-semibold">Color<select class="<%=field%> capitalize" name="color" id="productColor"><% for(const c of options.colors){ %><option <%=p.color===c?'selected':''%>><%=c%></option><% } %></select></label>
+        </div>
+      </div>
+    <% } %>
+    <div class="mt-6 flex items-center gap-4 border-t pt-3">
+      <button class="<%=primary%>" name="action" value="<%= deleting?'delete':item?'edit':'create' %>"><%= deleting?'Delete permanently':item?'Save changes':'Create product' %></button>
+      <a class="underline" href="manager.html">Cancel</a>
+    </div>
+  </form>
+  <% }else{ %>
+    <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+      <p class="text-sm text-zinc-600"><%= rows.length %> products · <%= rows.reduce((sum,p)=>sum+p.stock,0) %> units in stock · <%=rows.filter(p=>!p.stock).length%> sold out</p>
+      <a class="<%=primary%>" href="manager.html?add=1">+ Add product</a>
+    </div>
+    <input id="inventorySearch" type="search" placeholder="Search by product name, category or ID" aria-label="Search inventory" class="<%=field%> text-sm">
+    <p id="noMatches" class="my-5 text-sm" hidden>No matching products.</p>
+    <% for(const p of rows){ %>
+    <article data-inventory="<%=p.id%> <%=p.name%> <%=p.category%>" class="flex flex-wrap items-center gap-4 border-b py-4">
+      <img class="w-20 rounded-lg" src="<%=p.image%>" alt="">
+      <div class="min-w-0 flex-1">
+        <p class="text-xs uppercase tracking-wide text-zinc-500">#<%=p.id%> · <%=p.category%></p>
+        <a href="item.html?id=<%=p.id%>" class="mt-1 block font-semibold hover:underline"><%=p.name%></a>
+        <p class="mt-1 text-sm capitalize"><%=p.color%> · <%=p.sizes.join(' / ')%></p>
+        <p class="mt-1 text-sm"><strong>$<%=p.price.toFixed(2)%></strong> · <span class="<%=p.stock?'text-zinc-600':'text-rose-600'%>"><%=p.stock?p.stock+' in stock':'Sold out'%></span></p>
+      </div>
+      <div class="flex items-center gap-4"><a class="<%=secondary%>" href="manager.html?edit=<%=p.id%>">Edit</a>
+        <a class="text-sm text-rose-600 underline" href="manager.html?remove=<%=p.id%>">Delete</a></div>
+    </article>
+    <% } %>
+  <% } %>
+</main>
+<%- include('partials/footer') %>

@@ -1,0 +1,13 @@
+<%- include('partials/header') %>
+<main class="mx-auto w-full max-w-7xl flex-1 px-4 py-6">
+  <section class="mx-auto max-w-lg rounded-xl border p-5 md:p-8">
+    <p class="mb-5 text-sm font-medium">My account</p>
+    <h1 class="mb-5 text-2xl font-bold tracking-tight md:text-3xl">Welcome, <%= member.name %></h1>
+    <p class="mb-6 text-sm text-zinc-600">Signed in as <%= member.email %></p>
+    <a href="product.html" class="block bg-black p-3 text-center font-medium text-white hover:bg-rose-600">Continue shopping</a>
+    <div class="my-4 flex flex-wrap gap-4 text-sm"><a class="underline" href="cart.html">My bag</a><a class="underline" href="wishlist.html">Wishlist</a><a class="underline" href="orders.html">My orders</a></div>
+    <% if(managerEnabled){ %><a href="manager.html" class="block rounded border p-3 text-center text-sm font-semibold hover:bg-zinc-100">Manage products</a><% } %>
+    <form method="post" action="/logout" class="my-4 text-center"><button class="underline">Sign out</button></form>
+  </section>
+</main>
+<%- include('partials/footer') %>

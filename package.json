@@ -1,0 +1,18 @@
+{
+  "name": "shein-csc324",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^5.3.0",
+    "helmet": "^8.3.1",
+    "mongoose": "^9.13.6"
+  }
+}

@@ -1,0 +1,188 @@
+[
+  {
+    "id": 0,
+    "name": "Chunky Knit Sweater",
+    "image": "images/0.webp",
+    "price": 16.99,
+    "was": 37.99,
+    "category": "tops",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "color": "gray",
+    "new": false
+  },
+  {
+    "id": 1,
+    "name": "Faux Leather Jacket",
+    "image": "images/1.webp",
+    "price": 34.99,
+    "was": 34.99,
+    "category": "outerwear",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "color": "beige",
+    "new": false
+  },
+  {
+    "id": 2,
+    "name": "Oversized Shirt",
+    "image": "images/2.webp",
+    "price": 12.5,
+    "was": 17.99,
+    "category": "tops",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "color": "gray",
+    "new": false
+  },
+  {
+    "id": 3,
+    "name": "Pleated Midi Skirt",
+    "image": "images/3.webp",
+    "price": 9.99,
+    "was": 15.99,
+    "category": "bottoms",
+    "sizes": [
+      "XS",
+      "S",
+      "M"
+    ],
+    "color": "black",
+    "new": false
+  },
+  {
+    "id": 4,
+    "name": "Ribbed Knit Dress",
+    "image": "images/4.webp",
+    "price": 14.99,
+    "was": 26.99,
+    "category": "dresses",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "color": "blue",
+    "new": false
+  },
+  {
+    "id": 5,
+    "name": "Wide Leg Jeans",
+    "image": "images/5.webp",
+    "price": 19.99,
+    "was": 39.99,
+    "category": "bottoms",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "color": "blue",
+    "new": true
+  },
+  {
+    "id": 6,
+    "name": "Satin Cami Top",
+    "image": "images/6.webp",
+    "price": 8.99,
+    "was": 10.99,
+    "category": "tops",
+    "sizes": [
+      "XS",
+      "S",
+      "M"
+    ],
+    "color": "white",
+    "new": false
+  },
+  {
+    "id": 7,
+    "name": "Cargo Pants",
+    "image": "images/7.webp",
+    "price": 22.99,
+    "was": 32.99,
+    "category": "bottoms",
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "color": "green",
+    "new": false
+  },
+  {
+    "id": 8,
+    "name": "Cropped Cardigan",
+    "image": "images/8.webp",
+    "price": 13.99,
+    "was": 19.99,
+    "category": "outerwear",
+    "sizes": [
+      "XS",
+      "S",
+      "L"
+    ],
+    "color": "green",
+    "new": false
+  },
+  {
+    "id": 9,
+    "name": "Bodycon Dress",
+    "image": "images/9.webp",
+    "price": 11.99,
+    "was": 21.99,
+    "category": "dresses",
+    "sizes": [
+      "S",
+      "L",
+      "XL"
+    ],
+    "color": "black",
+    "new": true
+  },
+  {
+    "id": 10,
+    "name": "Linen Blend Shorts",
+    "image": "images/10.webp",
+    "price": 10.99,
+    "was": 10.99,
+    "category": "bottoms",
+    "sizes": [
+      "XS",
+      "M",
+      "L",
+      "XL"
+    ],
+    "color": "yellow",
+    "new": false
+  },
+  {
+    "id": 11,
+    "name": "Ruched Midi Dress",
+    "image": "images/11.webp",
+    "price": 18.99,
+    "was": 23.99,
+    "category": "dresses",
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "color": "pink",
+    "new": false
+  }
+]

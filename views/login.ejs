@@ -1,0 +1,7 @@
+<%- include('partials/header') %>
+<main class="mx-auto w-full max-w-7xl flex-1 px-4 py-6">
+<div class="mx-auto max-w-lg rounded-xl border p-5 md:p-8"><h1 class="mb-5 text-2xl font-bold tracking-tight md:text-3xl">Sign in</h1><p class="mb-6 text-sm text-zinc-600">Use the email and password you registered with this shop.</p><form id="entry" method="post" class="space-y-4"><label class="block text-sm font-medium">Email<input required name="email" type="email" maxlength="120" class="mt-1 block w-full rounded border border-zinc-300 p-3 font-normal"></label>
+<label class="block text-sm font-medium">Password<input required name="password" type="password" minlength="8" maxlength="80" autocomplete="current-password" class="mt-1 block w-full rounded border border-zinc-300 p-3 font-normal"></label>
+<button class="w-full bg-black p-3 font-medium text-white hover:bg-rose-600">Sign in</button></form><p id="status" role="status" class="my-4 font-medium"><%= message %></p><a class="underline" href="register.html">Create account</a></div>
+</main>
+<%- include('partials/footer') %>

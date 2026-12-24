@@ -1,0 +1,15 @@
+<%- include('partials/header') %>
+<main class="mx-auto w-full max-w-7xl flex-1 px-4 py-6">
+<section id="hero" class="grid grid-cols-2 bg-[#f2e9de] md:grid-cols-[44%_28%_28%]">
+  <div class="col-span-2 flex flex-col items-center justify-center py-7 md:col-span-1 md:items-start md:pl-[12%]">
+    <p class="text-xs font-bold tracking-[.22em]">THE WEEKEND EDIT</p>
+    <h1 class="my-4 font-serif text-[8.5vw] leading-[.98] tracking-tight md:my-7 md:text-[min(6.4vw,86px)]">Soft layers. <br class="hidden md:block">Easy fits.</h1>
+    <a href="product.html" class="bg-zinc-900 px-6 py-3 text-sm font-medium text-white hover:bg-rose-600">Shop all styles　→</a>
+  </div>
+  <% const featured=[...new Set([products.find(p=>p.id===8),products.find(p=>p.id===6),...products].filter(Boolean))].slice(0,2); for(const p of featured){ %>
+  <a class="group relative overflow-hidden" href="item.html?id=<%=p.id%>"><img class="aspect-[3/4] w-full object-cover transition duration-500 group-hover:scale-105" src="<%=p.image%>" alt="<%=p.name%>"><span class="absolute bottom-3 right-3 rounded-full bg-white px-3 py-2 text-xs font-semibold"><%=p.name%> ↗</span></a>
+  <% } %>
+</section>
+<div class="my-6 flex items-center justify-between"><h2 id="heading" class="text-xl font-bold md:text-2xl" aria-live="polite">Trending now</h2><a class="text-sm underline" href="product.html">All filters →</a></div><div id="grid" class="grid grid-cols-2 gap-x-3 gap-y-7 sm:grid-cols-3 md:gap-x-5 lg:grid-cols-4"></div>
+</main>
+<%- include('partials/footer') %>

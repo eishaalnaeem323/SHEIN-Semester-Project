@@ -1,0 +1,14 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+shop-check.js
+START-CHECK.bat
+START-WINDOWS.bat
+START-HERE.txt
+MANAGER-GUIDE.txt
+.vscode/
+.DS_Store
+Thumbs.db
+*.zip
